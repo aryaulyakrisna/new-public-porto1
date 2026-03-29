@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./fe
+      dockerfile: Dockerfile
+    container_name: aauaka-frontend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.aauaka-frontend.rule=Host(`aauaka.my.id`)"
+      - "traefik.http.routers.aauaka-frontend.entrypoints=websecure"
+      - "traefik.http.routers.aauaka-frontend.tls.certresolver=myresolver"
+      - "traefik.http.services.aauaka-frontend.loadbalancer.server.port="
+    networks:
+      - traefik_traefik-net
+
+  backend:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+    container_name: aauaka-backend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.aauaka-backend.rule=Host(`email-api.aauaka.my.id`)"
+      - "traefik.http.routers.aauaka-backend.entrypoints=websecure"
+      - "traefik.http.routers.aauaka-backend.tls.certresolver=myresolver"
+      - "traefik.http.services.aauaka-backend.loadbalancer.server.port="
+    environment:
+      JWT_KEY:
+      PORT: 
+      EMAIL: 
+      APP_PASSWORD: 
+    networks:
+      - traefik_traefik-net
+    restart: always
+
+networks:
+  traefik_traefik-net:
+    external: true

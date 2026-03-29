@@ -1,0 +1,103 @@
+@font-face {
+  font-family: BBH_Sans_Bartle;
+  src: url("/fonts/BBH_Sans_Bartle/BBHSansBartle-Regular.ttf");
+}
+
+@font-face {
+  font-family: Gantari;
+  src: url("/fonts/Gantari/Gantari-Regular.ttf");
+}
+
+@font-face {
+  font-family: Gantari-Italic;
+  src: url("/fonts/Gantari/Gantari-Italic.ttf");
+}
+
+@font-face {
+  font-family: Gantari-SemiBold;
+  src: url("/fonts/Gantari/Gantari-SemiBold.ttf");
+}
+
+@font-face {
+  font-family: Gantari-Light;
+  src: url("/fonts/Gantari/Gantari-Light.ttf");
+}
+
+@import "tailwindcss";
+
+:root {
+  --base: #d9d9d9;
+  --base-black: #48435c;
+  --primary: #61e786;
+}
+
+header::selection,
+.p-header::selection {
+  background: var(--base-black);
+  color: var(--base);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--base-black);
+}
+
+// #D9D9D9 base
+// #48435C base-black
+// #61E786 primary
+
+body,
+#root {
+  @apply w-full min-h-screen scroll-smooth;
+  font-family: Gantari, sans-serif;
+  font-weight: 400;
+}
+
+html {
+  @apply bg-[url('./assets/bg_background.svg')] bg-center bg-cover;
+  background-attachment: fixed;
+  background-color: var(--base-black);
+}
+
+#root {
+  @apply min-h-screen overflow-x-hidden;
+}
+
+/* .Toastify__toast-container--top-center {
+  top: 100px !important;
+} */
+
+input,
+#message {
+  @apply focus:border-none focus:outline-0;
+}
+
+.p {
+  @apply text-xl max-md:text-lg;
+}
+
+button,
+label,
+a {
+  cursor: pointer;
+}
+
+.font-bbh {
+  font-family: BBH_Sans_Bartle, sans-serif;
+}
+
+.font-gantari {
+  font-family: Gantari, sans-serif;
+}
+
+.font-gantari-italic {
+  font-family: Gantari-Italic, sans-serif;
+}
+
+.font-gantari-semibold {
+  font-family: Gantari-SemiBold, sans-serif;
+}
+
+.font-gantari-light {
+  font-family: Gantari-Light, sans-serif;
+}
